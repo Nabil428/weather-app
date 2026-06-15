@@ -1,0 +1,52 @@
+<div class="container">
+
+    <h1>Weather App</h1>
+
+    <div class="search-box">
+
+        <input
+            type="text"
+            [(ngModel)]="city"
+            placeholder="Enter City">
+
+        <button
+            (click)="searchWeather()">
+            Search
+        </button>
+
+    </div>
+
+    @if(weatherData){
+
+    <div class="weather-card">
+
+        <h2>
+            {{weatherData.location.name}}
+        </h2>
+
+        <img
+          [src]="weatherData.current.condition.icon">
+
+        <h3>
+            {{weatherData.current.temp_c}} °C
+        </h3>
+
+        <p>
+            {{weatherData.current.condition.text}}
+        </p>
+
+        <p>
+            Humidity:
+            {{weatherData.current.humidity}}%
+        </p>
+
+        <p>
+            Wind:
+            {{weatherData.current.wind_kph}} km/h
+        </p>
+
+    </div>
+
+    }
+
+</div>
