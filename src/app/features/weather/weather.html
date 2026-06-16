@@ -1,0 +1,31 @@
+<div class="container">
+  <h1>🌦️ Weather App</h1>
+
+  <div class="search-bar">
+    <input [(ngModel)]="city" placeholder="Enter city name" />
+    <button (click)="searchWeather()">Search</button>
+  </div>
+
+  <!-- Loader -->
+  @if (loading) {
+    <div class="loader">Loading...</div>
+  }
+
+  <!-- Error -->
+  @if (errorMessage) {
+    <p class="error">{{ errorMessage }}</p>
+  }
+
+  <!-- Card -->
+  @if (weatherData) {
+    <div class="card">
+      <h2>{{ weatherData.location.name }}, {{ weatherData.location.country }}</h2>
+      <img [src]="weatherData.current.condition.icon" />
+      <p>Condition: {{ weatherData.current.condition.text }}</p>
+      <p>Temperature: {{ weatherData.current.temp_c }} °C</p>
+      <p>Humidity: {{ weatherData.current.humidity }}%</p>
+      <p>Wind: {{ weatherData.current.wind_kph }} kph</p>
+      <button class="clear-btn" (click)="clearData()">Clear</button>  <!-- 👈 -->
+    </div>
+  }
+</div>

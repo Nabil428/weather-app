@@ -5,9 +5,8 @@ import { routes} from './app.routes';
 
 
 
-export const appConfig: ApplicationConfig = {
-  providers: [
-    provideRouter(routes),
-    provideHttpClient()
-  ]
+
+
+export const appConfig = {
+  providers: [provideHttpClient()]
 };
